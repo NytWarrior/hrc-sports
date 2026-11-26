@@ -97,3 +97,23 @@ Admin pricing is configured per hour for Morning (5 AM–11 AM), Afternoon (11 A
 5. If payment is not received or you decline the request, use **Cancel**.
 
 Important: WhatsApp is opened using a `wa.me` click-to-chat link. This does not automatically send messages, deliver QR images, or verify payments. The customer must send the pre-filled message, and the admin must manually send the QR and confirm payment.
+
+## Cloudinary image hosting
+
+The public logo and HRC experience gallery use Cloudinary-hosted image URLs. Create a Cloudinary account, create an **unsigned upload preset** restricted to image uploads (and preferably the `hrc-sports` folder), then set these environment variables in `.env.local` and Vercel:
+
+```env
+NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=your_cloud_name
+NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET=your_unsigned_upload_preset
+```
+
+Redeploy after setting the Vercel variables. In `/admin`, authenticate, upload the logo/gallery photos, enter contact details (phone, Instagram profile URL and Google Maps share URL), and save. Gallery cards use automatic crop/format/quality delivery transformations. Keep the upload preset restricted; do not put Cloudinary API secrets in `NEXT_PUBLIC_` variables.
+
+The public admin URL is `/admin` on the deployed domain (for example `https://your-domain/admin`). It is intentionally not linked in the public footer.
+
+
+### Contact map preview
+In `/admin`, enter the normal Google Maps share link in **Google Maps location URL** (used by the directions links). To show the interactive map inside the Contact section, also paste the iframe `src` URL from Google Maps **Share → Embed a map → Copy HTML** into **Google Maps Embed URL**. Paste only the URL between `src="..."`, not the full iframe HTML. Save settings.
+
+### Gallery navigation
+The public gallery displays up to three 3:4 portrait photos at once. The next/previous controls advance by one photo, so the sequence moves from 1–2–3 to 2–3–4. Empty titles and descriptions leave the photo unobstructed.
