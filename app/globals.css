@@ -85,3 +85,14 @@
 .map-placeholder strong{font-size:21px}
 .map-placeholder p{max-width:290px;color:#c1cdbd;font-size:12px;line-height:1.6;margin:8px 0 18px}
 @media(max-width:760px){.contact-layout{grid-template-columns:1fr;gap:26px}.contact-map-wrap,.contact-map,.map-placeholder{min-height:330px}.contact-section{padding-top:48px;padding-bottom:54px}}
+
+
+/* Responsive gallery: one portrait image on phones, three on larger screens. */
+.gallery-controls{gap:20px}
+.gallery-dots{display:flex;align-items:center;justify-content:center;gap:8px;max-width:min(58vw,420px);overflow-x:auto;padding:8px 3px;scrollbar-width:none}
+.gallery-dots::-webkit-scrollbar{display:none}
+.gallery-dot{appearance:none;flex:0 0 7px;width:7px;height:7px;padding:0;border:0;border-radius:999px;background:#aab4a5;opacity:.65;cursor:pointer;transition:width .25s ease,background .25s ease,opacity .25s ease}
+.gallery-dot.is-active{width:23px;background:#a5e900;opacity:1}
+.gallery-dot:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+@media(max-width:700px){.experience-gallery{grid-template-columns:minmax(0,1fr);gap:0}.experience-gallery .gallery-card:not(:first-child){display:none}.experience-gallery .gallery-card{width:100%;max-width:430px;margin-inline:auto;aspect-ratio:3/4}.experience-gallery .gallery-card img{height:100%}.gallery-controls{gap:18px;margin-top:18px}.gallery-arrow{width:40px;height:40px}}
+@media(max-width:460px){.experience-gallery{grid-template-columns:minmax(0,1fr)}.experience-gallery .gallery-card{width:100%;max-width:100%;aspect-ratio:3/4}.experience-gallery .gallery-card img{height:100%}.gallery-dots{gap:7px}}
